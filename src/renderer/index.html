@@ -9,39 +9,42 @@
 <body>
   <div id="app">
 
-    <!-- far-left tool rail -->
+    <!-- far-left navigation rail -->
     <aside id="rail">
-      <div class="rail-logo">FREE<span>CUT</span></div>
+      <div class="rail-logo" title="FreeCut — Open Source Video Editor">
+        <span class="logo-line">FREE</span>
+        <span class="logo-line accent">CUT</span>
+      </div>
       <nav id="railNav">
-        <button class="rail-item active" data-tab="media" title="Media">
+        <button class="rail-item active" data-tab="media" title="Media library">
           <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>
           <span>Media</span>
         </button>
-        <button class="rail-item" data-tab="audio" title="Audio">
+        <button class="rail-item" data-tab="audio" title="Audio & Music">
           <svg viewBox="0 0 24 24"><path d="M9.5 17.5V6.2l9-1.7v10.6"/><circle cx="7.2" cy="17.5" r="2.3"/><circle cx="16.2" cy="15.6" r="2.3"/></svg>
           <span>Audio</span>
         </button>
-        <button class="rail-item" data-tab="text" title="Text">
+        <button class="rail-item" data-tab="text" title="Text & Titles">
           <svg viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5M12 5v14M8.5 19h7"/></svg>
           <span>Text</span>
         </button>
-        <button class="rail-item" data-tab="effects" title="Effects">
+        <button class="rail-item" data-tab="effects" title="Effects & Filters">
           <svg viewBox="0 0 24 24"><path d="M12 3.5l1.7 4.3L18 9.5l-4.3 1.7L12 15.5l-1.7-4.3L6 9.5l4.3-1.7z"/><path d="M18 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
           <span>Effects</span>
         </button>
-        <button class="rail-item" data-tab="transitions" title="Transitions">
+        <button class="rail-item" data-tab="transitions" title="Transitions & Motion">
           <svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="7.5" height="11" rx="1.6"/><rect x="13.5" y="6.5" width="7.5" height="11" rx="1.6"/><path d="M10.5 12h3"/></svg>
-          <span>Transitions</span>
+          <span>Fades</span>
         </button>
         <button class="rail-item" data-tab="captions" title="Captions">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12.5" rx="3"/><path d="M7 20l2.4-2.5M9.8 11.5h4.4"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12.5" rx="3"/><path d="M7 20l2.4-2.5M9.5 11.2h5"/></svg>
           <span>Captions</span>
         </button>
-        <button class="rail-item" data-tab="brand" title="Brand kit">
+        <button class="rail-item" data-tab="brand" title="Brand kit (brand.md)">
           <svg viewBox="0 0 24 24"><path d="M12 3.5l7.5 7.5-9 9-7.5-7.5z"/><circle cx="9.2" cy="9.2" r="1.4"/></svg>
           <span>Brand</span>
         </button>
-        <button class="rail-item" id="railAi" title="AI assist">
+        <button class="rail-item" id="railAi" title="AI Assistant">
           <svg viewBox="0 0 24 24"><path d="M12 3l2.1 5.4L19.5 10.5l-5.4 2.1L12 18l-2.1-5.4L4.5 10.5l5.4-2.1z"/></svg>
           <span>AI</span>
         </button>
@@ -59,31 +62,49 @@
       <section class="lib-tab" data-lib="media">
         <div class="lib-head">
           <h2>Media</h2>
-          <button class="mini-btn" id="btnImport">Import</button>
+          <button class="pill-btn sm" id="btnImport">+ Import</button>
+        </div>
+        <div class="search-pill compact" id="mediaSearchWrap" hidden>
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          <input id="mediaSearch" type="search" placeholder="Filter media…" autocomplete="off">
         </div>
         <div id="binList" class="bin-grid"></div>
-        <p class="hint" id="binHint">Drop video or audio files anywhere,<br>or click Import.</p>
+        <div class="empty-card" id="binHint">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          </div>
+          <div class="empty-title">Add clips to your bin</div>
+          <p class="hint">Drop MP4, MOV, WebM, MP3, or WAV files anywhere, or click Import.</p>
+        </div>
         <div class="lib-section">
-          <h3>Tips</h3>
-          <p class="hint">Double-click a tile to add it to the timeline. Drag clips on the timeline to move, drag edges to trim.</p>
+          <h3>Workflow tips</h3>
+          <p class="hint">Drag a tile onto any timeline track or click <b>+</b> to append. Use <kbd>S</kbd> to split and drag edges to trim.</p>
         </div>
       </section>
 
       <section class="lib-tab" data-lib="audio" hidden>
         <div class="lib-head">
           <h2>Audio</h2>
-          <button class="mini-btn" id="btnImportAudio">Import</button>
+          <button class="pill-btn sm" id="btnImportAudio">+ Import</button>
         </div>
         <div id="audioList" class="bin-grid"></div>
-        <p class="hint" id="audioHint">Music and voiceover files appear here.</p>
+        <div class="empty-card" id="audioHint">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24"><path d="M9.5 17.5V6.2l9-1.7v10.6"/><circle cx="7.2" cy="17.5" r="2.3"/><circle cx="16.2" cy="15.6" r="2.3"/></svg>
+          </div>
+          <div class="empty-title">No audio tracks yet</div>
+          <p class="hint">Import music or voiceover files to layer onto the Music track with live waveforms.</p>
+        </div>
         <div class="lib-section">
-          <h3>Local engine</h3>
-          <p class="hint">Silence detection and auto-ducking are planned for v0.3 — they run locally with FFmpeg, no API key.</p>
+          <h3>Track mixing</h3>
+          <p class="hint">Adjust per-clip volume (up to 200%) in the Inspector, or mute any track from its left header.</p>
         </div>
       </section>
 
       <section class="lib-tab" data-lib="text" hidden>
-        <h2>Text</h2>
+        <div class="lib-head">
+          <h2>Text & Titles</h2>
+        </div>
         <div class="preset-grid" id="textPresets"></div>
         <div class="lib-section">
           <h3>Brand aware</h3>
@@ -105,20 +126,24 @@
           <h3>For you</h3>
           <div class="fx-grid" id="fxForYou"></div>
         </div>
-        <p class="hint">Select a clip, then click an effect to apply. Click again to remove.</p>
+        <p class="hint fx-foot">Select a video clip on the timeline, then click an effect to toggle it.</p>
       </section>
 
       <section class="lib-tab" data-lib="transitions" hidden>
-        <h2>Transitions</h2>
+        <div class="lib-head">
+          <h2>Fades & Motion</h2>
+        </div>
         <div class="preset-grid" id="transitionPresets"></div>
-        <p class="hint">Transitions apply to the selected clip. Export bakes them into the render.</p>
+        <p class="hint fx-foot">Apply 0.4s black fades or mirror flip to the selected video clip.</p>
       </section>
 
       <section class="lib-tab" data-lib="captions" hidden>
-        <h2>Captions</h2>
+        <div class="lib-head">
+          <h2>Captions</h2>
+        </div>
         <div class="captions-card">
-          <h3>Auto captions</h3>
-          <p class="hint">Local transcription (Whisper-compatible model) lands in v0.3. Until then you can add caption text clips manually.</p>
+          <h3>Timed captions</h3>
+          <p class="hint">Insert styled caption pills at the current playhead and fine-tune timing on the timeline.</p>
           <button class="pill-btn" id="btnAddCaption">Add caption at playhead</button>
         </div>
         <div class="lib-section">
@@ -133,8 +158,11 @@
           <button class="mini-btn" id="btnBrandImport">Insert brand.md</button>
         </div>
         <div id="brandEmpty" class="brand-empty">
-          <div class="brand-drop">brand.md</div>
-          <p class="hint">Drop a markdown brand guide here or click Insert brand.md. FreeCut reads palette, fonts, tone and messaging, then themes titles and captions to match.</p>
+          <div class="brand-drop" id="brandDropZone">
+            <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>
+            <span>Drop brand.md here</span>
+          </div>
+          <p class="hint">FreeCut extracts hex colors, fonts, tone, and copy to theme titles and guide AI edits.</p>
         </div>
         <div id="brandCard" hidden>
           <div class="brand-title" id="brandName"></div>
@@ -143,6 +171,14 @@
           <div class="brand-meta" id="brandTone"></div>
           <label class="check"><input type="checkbox" id="brandMode"> Brand mode for new text</label>
           <button class="mini-btn danger" id="btnBrandRemove">Remove brand.md</button>
+        </div>
+        <div class="lib-section brand-graphics">
+          <div class="brand-graphics-heading">
+            <h3>Graphics</h3>
+            <button class="mini-btn" id="btnBrandImages">Import graphics</button>
+          </div>
+          <p class="hint">Add logos, stickers, and lower thirds to Video 2 at the playhead, or drag them onto the timeline.</p>
+          <div id="brandGraphics" class="bin-grid"></div>
         </div>
       </section>
     </aside>
@@ -157,95 +193,285 @@
             <svg class="chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
           </button>
           <div id="projectMenu" class="menu" hidden>
-            <button data-cmd="new">New project</button>
-            <button data-cmd="open">Open project…</button>
+            <button data-cmd="new">New project <kbd>Ctrl+N</kbd></button>
+            <button data-cmd="open">Open project… <kbd>Ctrl+O</kbd></button>
+            <div id="recentProjectsMenu"></div>
             <div class="menu-sep"></div>
-            <button data-cmd="save">Save</button>
-            <button data-cmd="saveas">Save as…</button>
+            <button data-cmd="save">Save <kbd>Ctrl+S</kbd></button>
+            <button data-cmd="saveas">Save as… <kbd>Ctrl+Shift+S</kbd></button>
             <div class="menu-sep"></div>
-            <button data-cmd="rename">Rename…</button>
+            <button data-cmd="rename">Rename project…</button>
           </div>
         </div>
+
         <div class="top-mid">
-          <label class="zoom-wrap">
-            <select id="zoomSelect" title="Timeline zoom">
-              <option value="10">25%</option>
-              <option value="20">50%</option>
-              <option value="40" selected>100%</option>
-              <option value="80">200%</option>
-            </select>
-          </label>
-          <button class="top-icon" id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
-          <button class="top-icon" id="btnRedo" title="Redo (Ctrl+Y)">↷</button>
+          <div class="aspect-group" id="aspectGroup" title="Canvas aspect ratio">
+            <button class="aspect-btn active" data-aspect="16:9">16:9</button>
+            <button class="aspect-btn" data-aspect="9:16">9:16</button>
+            <button class="aspect-btn" data-aspect="1:1">1:1</button>
+            <button class="aspect-btn" data-aspect="4:5">4:5</button>
+          </div>
+          <div class="top-sep"></div>
+          <button class="top-icon" id="btnUndo" title="Undo (Ctrl+Z)">
+            <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>
+          </button>
+          <button class="top-icon" id="btnRedo" title="Redo (Ctrl+Y)">
+            <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>
+          </button>
         </div>
+
         <div class="top-actions">
-          <button class="top-icon" id="btnReveal" title="Show last export in folder" hidden>📁</button>
           <div id="exportGroup">
-            <div id="exportProgress" hidden><i id="exportBar"></i></div>
-            <button id="btnExport" class="export-btn">
+            <div id="exportProgress" hidden>
+              <i id="exportBar"></i>
+            </div>
+            <span id="exportPct" hidden>0%</span>
+            <button id="btnCancelExport" class="top-icon danger" title="Cancel export" hidden>
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <button id="btnExport" class="export-btn" title="Export MP4">
               <svg viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 17v2.5A1.5 1.5 0 005.5 21h13a1.5 1.5 0 001.5-1.5V17"/></svg>
-              Export
+              <span>Export</span>
             </button>
           </div>
-          <span class="avatar" title="Local profile">K</span>
+          <button class="top-icon" id="btnReveal" title="Show last export in folder" hidden>
+            <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          </button>
+          <button class="top-icon" id="btnShortcuts" title="Keyboard shortcuts (?)">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .8c0 1.7-2.5 2-2.5 3.7M12 17h.01"/></svg>
+          </button>
+          <button class="top-icon" id="btnDockToggle" title="Toggle Inspector panel">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg>
+          </button>
         </div>
       </header>
 
-      <div id="stage">
-        <div id="previewWrap">
-          <canvas id="preview" width="1280" height="720"></canvas>
-          <div id="previewEmpty">Import media to start editing</div>
+      <!-- center stage + collapsible right dock -->
+      <div id="workspace">
+        <div id="stage">
+          <div id="previewWrap">
+            <canvas id="preview" width="1280" height="720"></canvas>
+            <canvas id="previewOverlay"></canvas>
+            <div id="previewEmpty">
+              <div class="stage-empty-card">
+                <div class="stage-empty-icon">
+                  <svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M10 9l5.5 3-5.5 3z"/></svg>
+                </div>
+                <div class="stage-empty-title">Ready to cut</div>
+                <div class="stage-empty-sub">Drop video, images, audio, or a <code>brand.md</code> onto this window</div>
+                <div class="stage-empty-actions">
+                  <button class="pill-btn" id="btnEmptyImport">Import media</button>
+                  <button class="mini-btn" id="btnEmptyText">Add title card</button>
+                  <button class="mini-btn" id="btnEmptyOpen">Open project</button>
+                </div>
+                <div id="recentEmptyRow" class="recent-empty" hidden></div>
+              </div>
+            </div>
+            <div id="toast" hidden></div>
+          </div>
+
+          <div id="transport">
+            <div class="tgroup">
+              <button id="btnSnap" class="iconbtn active" title="Snap to edges & playhead">
+                <svg viewBox="0 0 24 24"><path d="M6 4v7a6 6 0 0012 0V4M6 8h3M15 8h3"/></svg>
+              </button>
+              <button id="btnFlip" class="iconbtn" title="Mirror horizontal (selected video)">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l-5 5 5 5V7zM16 7l5 5-5 5V7z"/></svg>
+              </button>
+              <button id="btnSplit" class="iconbtn" title="Split at playhead (S)">
+                <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.2 7.8L20 18M8.2 16.2L20 6"/></svg>
+              </button>
+              <button id="btnAddText" class="iconbtn" title="Add text at playhead (T)">
+                <svg viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M8.5 19h7"/></svg>
+              </button>
+              <button id="btnFullscreen" class="iconbtn" title="Fullscreen preview (F)">
+                <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3"/></svg>
+              </button>
+            </div>
+
+            <div class="tcenter">
+              <button id="btnStepBack" class="iconbtn sm" title="Previous frame (←)">
+                <svg viewBox="0 0 24 24"><path d="M6 6v12M18 6l-8 6 8 6z"/></svg>
+              </button>
+              <button id="btnPlay" class="playbtn" title="Play / pause (Space)">
+                <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <button id="btnStepFwd" class="iconbtn sm" title="Next frame (→)">
+                <svg viewBox="0 0 24 24"><path d="M18 6v12M6 6l8 6-8 6z"/></svg>
+              </button>
+              <span id="timecode"><b>00:00.0</b><em>|</em>00:01.0</span>
+            </div>
+
+            <div class="tright">
+              <div class="zoom-slider-wrap" title="Timeline zoom">
+                <button id="btnFitZoom" class="iconbtn sm" title="Fit timeline to view">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4M8.5 11h5"/></svg>
+                </button>
+                <input id="zoomRange" type="range" min="10" max="120" step="2" value="40" title="Timeline zoom">
+                <span id="zoomLabel">100%</span>
+              </div>
+              <button id="btnMute" class="iconbtn" title="Mute preview audio">
+                <svg id="muteIcon" viewBox="0 0 24 24"><path d="M11 5L6.5 9H3.5v6h3L11 19z"/><path d="M15.5 8.5a4.5 4.5 0 010 7M18 6a8 8 0 010 12"/></svg>
+              </button>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1" title="Preview volume">
+              <button id="btnDelete" class="iconbtn danger-hover" title="Delete selected clip (Del)">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
-        <div id="transport">
-          <div class="tgroup">
-            <button id="btnAddText" class="iconbtn" title="Add text (T)">T</button>
-            <button id="btnSplit" class="iconbtn" title="Split at playhead (S)">✂</button>
-            <button id="btnDelete" class="iconbtn" title="Delete selected clip (Del)">🗑</button>
+
+        <!-- right dock: clip inspector + AI chat (non-overlapping grid column) -->
+        <aside id="dock" hidden>
+          <div class="dock-head">
+            <div class="dock-tabs">
+              <button id="dockClipTab" class="active">Inspector</button>
+              <button id="dockAiTab">AI Assist</button>
+            </div>
+            <button id="dockClose" class="dock-close" title="Close panel">
+              <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
           </div>
-          <div class="tcenter">
-            <button id="btnPlay" class="playbtn" title="Play / pause (Space)">▶</button>
-            <span id="timecode"><b>00:00.0</b><em>/</em>00:00.0</span>
+          <div id="dockClip" class="dock-body"></div>
+          <div id="dockAi" class="dock-body" hidden>
+            <div class="ai-brand" id="aiBrandChip">No brand.md loaded</div>
+            <div class="ai-log" id="aiLog"></div>
+            <div class="ai-quick" id="aiQuick"></div>
+            <div class="ai-input">
+              <textarea id="aiInput" rows="2" placeholder="Ask FreeCut to edit… e.g. make this 9:16"></textarea>
+              <button id="btnAiSend" class="pill-btn">Send</button>
+            </div>
+            <div class="ai-foot" id="aiFoot">Local engine · free-form chat needs a key in Settings</div>
           </div>
-          <div class="tright">
-            <span id="statusMsg"></span>
-            <button id="btnMute" class="iconbtn" title="Mute preview">🔊</button>
-            <input id="volume" type="range" min="0" max="1" step="0.01" value="1" title="Preview volume">
-          </div>
-        </div>
+        </aside>
       </div>
 
+      <!-- timeline -->
       <footer id="timelinePanel">
-        <div id="timelineScroll">
-          <div id="timelineInner">
-            <div id="ruler"></div>
-            <div id="lanes"></div>
-            <div id="playhead"><div id="playheadGrab"></div></div>
+        <div id="timelineBody">
+          <div id="trackHeaders"></div>
+          <div id="timelineScroll">
+            <div id="timelineInner">
+              <div id="ruler"></div>
+              <div id="lanes"></div>
+              <div id="snapLine" hidden></div>
+              <div id="playhead"><div id="playheadGrab"></div></div>
+            </div>
           </div>
         </div>
       </footer>
-
-      <!-- right dock: clip inspector + AI chat share one slot -->
-      <aside id="dock" hidden>
-        <div class="dock-head">
-          <div class="dock-tabs">
-            <button id="dockClipTab" class="active">Clip</button>
-            <button id="dockAiTab">AI</button>
-          </div>
-          <button id="dockClose" class="dock-close" title="Close">✕</button>
-        </div>
-        <div id="dockClip" class="dock-body"></div>
-        <div id="dockAi" class="dock-body" hidden>
-          <div class="ai-brand" id="aiBrandChip">No brand.md loaded</div>
-          <div class="ai-log" id="aiLog"></div>
-          <div class="ai-quick" id="aiQuick"></div>
-          <div class="ai-input">
-            <textarea id="aiInput" rows="2" placeholder="Ask FreeCut to edit… e.g. make this 9:16"></textarea>
-            <button id="btnAiSend" class="pill-btn">Send</button>
-          </div>
-          <div class="ai-foot" id="aiFoot">Local engine · free-form chat needs a key in Settings</div>
-        </div>
-      </aside>
     </section>
+  </div>
+
+  <!-- drag-and-drop overlay -->
+  <div id="dropOverlay" hidden>
+    <div class="drop-box">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+      <span>Drop media or brand.md to import</span>
+    </div>
+  </div>
+
+  <!-- clip context menu -->
+  <div id="clipMenu" class="menu context-menu" hidden>
+    <button data-act="duplicate">Duplicate clip <kbd>Ctrl+D</kbd></button>
+    <button data-act="split">Split at playhead <kbd>S</kbd></button>
+    <button data-act="closeGap">Close gap before clip</button>
+    <button data-act="closeGaps">Close all track gaps</button>
+    <div class="menu-sep"></div>
+    <button data-act="crossfade">Toggle 0.5s crossfade</button>
+    <button data-act="fadeIn">Toggle fade in</button>
+    <button data-act="fadeOut">Toggle fade out</button>
+    <button data-act="flipH">Toggle mirror flip</button>
+    <button data-act="muteClip">Toggle mute</button>
+    <div class="menu-sep"></div>
+    <button data-act="rippleDelete" class="danger-item">Ripple delete <kbd>Shift+Del</kbd></button>
+    <button data-act="delete" class="danger-item">Delete clip <kbd>Del</kbd></button>
+  </div>
+
+  <!-- export modal -->
+  <div id="exportModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Export MP4</h2>
+        <button id="exportModalClose" class="dock-close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="field">
+        <label>Output resolution & frame rate</label>
+        <div class="info-line" id="exportSummary">1280 × 720 · 30 fps · H.264 + AAC</div>
+      </div>
+      <div class="field">
+        <label>Quality preset</label>
+        <select id="expQuality">
+          <option value="16|slow">Master (CRF 16 · Slower)</option>
+          <option value="18|medium" selected>Balanced (CRF 18 · Recommended)</option>
+          <option value="23|fast">Fast Share (CRF 23 · Smaller file)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Frame rate</label>
+        <select id="expFps">
+          <option value="24">24 fps (Cinema)</option>
+          <option value="30" selected>30 fps (Standard)</option>
+          <option value="60">60 fps (Smooth)</option>
+        </select>
+      </div>
+      <label class="check" id="expHwWrap" hidden>
+        <input type="checkbox" id="expHw">
+        <span id="expHwLabel">Hardware acceleration</span>
+      </label>
+      <div class="modal-actions">
+        <button id="exportConfirm" class="pill-btn">Choose file & Export</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- rename / confirm modal -->
+  <div id="promptModal" class="modal" hidden>
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <h2 id="promptTitle">Rename project</h2>
+        <button id="promptClose" class="dock-close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="field" id="promptInputWrap">
+        <label id="promptLabel">Project name</label>
+        <input id="promptInput" type="text">
+      </div>
+      <p class="hint" id="promptMessage" hidden></p>
+      <div class="modal-actions gap">
+        <button id="promptCancel" class="mini-btn">Cancel</button>
+        <button id="promptOk" class="pill-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- shortcuts modal -->
+  <div id="shortcutsModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Keyboard shortcuts</h2>
+        <button id="shortcutsClose" class="dock-close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="shortcut-list">
+        <div class="shortcut-row"><span>Play / Pause</span><kbd>Space</kbd></div>
+        <div class="shortcut-row"><span>Step 1 frame</span><div><kbd>←</kbd> <kbd>→</kbd></div></div>
+        <div class="shortcut-row"><span>Jump 1 second</span><div><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></div></div>
+        <div class="shortcut-row"><span>Split clip at playhead</span><kbd>S</kbd></div>
+        <div class="shortcut-row"><span>Add text at playhead</span><kbd>T</kbd></div>
+        <div class="shortcut-row"><span>Duplicate selected clip</span><div><kbd>Ctrl</kbd> + <kbd>D</kbd></div></div>
+        <div class="shortcut-row"><span>Ripple delete selected clip</span><div><kbd>Shift</kbd> + <kbd>Del</kbd></div></div>
+        <div class="shortcut-row"><span>Delete selected clip</span><kbd>Del</kbd></div>
+        <div class="shortcut-row"><span>Fullscreen preview</span><kbd>F</kbd></div>
+        <div class="shortcut-row"><span>Timeline zoom</span><div><kbd>Ctrl</kbd> + <kbd>Scroll</kbd></div></div>
+        <div class="shortcut-row"><span>Undo / Redo</span><div><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd></div></div>
+        <div class="shortcut-row"><span>Save / Open project</span><div><kbd>Ctrl</kbd> + <kbd>S</kbd> / <kbd>O</kbd></div></div>
+      </div>
+    </div>
   </div>
 
   <!-- settings -->
@@ -253,7 +479,9 @@
     <div class="modal-card">
       <div class="modal-head">
         <h2>Settings</h2>
-        <button id="settingsClose" class="dock-close">✕</button>
+        <button id="settingsClose" class="dock-close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
       <div class="field"><label>AI endpoint (OpenAI-compatible)</label><input id="setEndpoint" type="text" placeholder="https://api.openai.com/v1/chat/completions"><div class="hint">Full /chat/completions URL, or a base URL ending in /v1.</div></div>
       <div class="field"><label>Model</label><input id="setModel" type="text" placeholder="gpt-4o-mini"></div>

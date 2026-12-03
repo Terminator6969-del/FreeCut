@@ -4,13 +4,22 @@
   "private": true,
   "description": "FreeCut — a free and open source desktop video editor",
   "license": "MIT",
+  "author": "FreeCut contributors",
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
+    "build:win": "node scripts/build-windows.mjs",
+    "test:installer": "node test/installer.test.mjs",
+    "test": "npm run test:unit && npm run test:export && npm run test:transitions && npm run test:svg && npm run test:editor && npm run test:smoke",
+    "test:unit": "node --test test/unit.test.mjs test/renderer.test.mjs",
     "test:export": "node test/export.test.mjs",
+    "test:transitions": "node test/transitions.test.mjs",
+    "test:svg": "node test/launch-electron.mjs test/svg.test.cjs",
+    "test:editor": "node test/launch-electron.mjs test/editor.test.cjs",
     "test:smoke": "node test/smoke.mjs"
   },
   "devDependencies": {
-    "electron": "^45.6.0"
+    "electron": "^45.6.0",
+    "electron-builder": "26.18.0"
   }
 }

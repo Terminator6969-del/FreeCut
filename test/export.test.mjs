@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { buildExport } = require('../src/main/exportBuilder.js');
-const { resolveFfmpeg, resolveFfprobe, probeMedia, runExportPasses } = require('../src/main/ffmpeg.js');
+const { resolveFfmpeg, resolveFfprobe, probeMedia, runExportPasses, detectHwEncoder } = require('../src/main/ffmpeg.js');
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const outDir = path.join(root, 'test', 'out');
@@ -153,6 +153,33 @@ check('overlay composites over gap', f750.avg > 10, `avg ${f750.avg}`);
 check('gap renders black after overlay', f790.avg < 5, `avg ${f790.avg}`);
 check('text renders white on black', f850.max > 200, `max ${f850.max}`);
 check('text frame otherwise dark', f850.avg < 80, `avg ${f850.avg}`);
+
+console.log('5. verifying retimed video and audio');
+const hwEncoder = detectHwEncoder();
+const rates = [[0.5, ''], [2, ''], ...(hwEncoder ? [[2, hwEncoder]] : [])];
+if (!hwEncoder) console.log('  SKIP  hardware encode (no usable accelerator on this host)');
+for (const [speed, encoder] of rates) {
+  const name = `${speed}x-${encoder || 'software'}`;
+  const file = path.join(outDir, `${name}.mp4`);
+  const duration = 2 / speed;
+  const p = {
+    width: 640, height: 360, fps: 30, media: { A: probeMedia(A) },
+    tracks: [{ kind: 'video', clips: [{ mediaId: 'A', start: 0, offset: 0.5, speed, duration }] }],
+  };
+  const plan = buildExport(p, file, { hwEncoder: encoder });
+  try {
+    const res = await runExportPasses({ passes: plan.passes, totalDuration: duration });
+    check(`${name} export`, res.ok, res.error);
+    if (!res.ok) continue;
+    const streams = JSON.parse(run(fp, ['-v', 'error', '-show_entries', 'stream=codec_type,duration', '-of', 'json', file]).stdout).streams;
+    for (const kind of ['video', 'audio']) {
+      const length = Number(streams.find((stream) => stream.codec_type === kind)?.duration);
+      check(`${name} ${kind} duration`, Math.abs(length - duration) < 0.05, `got ${length}; expected ${duration}`);
+    }
+  } finally {
+    for (const f of plan.tempFiles) { try { fs.unlinkSync(f); } catch { /* best effort */ } }
+  }
+}
 
 console.log(failures === 0 ? '\nEXPORT TEST PASSED' : `\nEXPORT TEST FAILED (${failures} failure(s))`);
 process.exit(failures === 0 ? 0 : 1);

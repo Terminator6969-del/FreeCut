@@ -1,0 +1,49 @@
+appId: org.freecut.editor
+productName: FreeCut
+asar: true
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+npmRebuild: false
+compression: normal
+publish: null
+toolsets:
+  winCodeSign: '1.1.0'
+
+directories:
+  output: out/windows
+
+files:
+  - package.json
+  - README.md
+  - LICENSE
+  - src/**/*
+
+extraResources:
+  - from: out/ffmpeg-win-x64
+    to: ffmpeg
+    filter:
+      - '**/*'
+
+win:
+  icon: src/assets/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: FreeCut-Setup-${version}-win-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  packElevateHelper: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: FreeCut
+  installerIcon: src/assets/icon.ico
+  uninstallerIcon: src/assets/icon.ico
+  deleteAppDataOnUninstall: false

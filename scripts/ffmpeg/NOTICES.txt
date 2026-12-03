@@ -1,0 +1,36 @@
+FreeCut bundled FFmpeg tools for Windows x64
+===========================================
+
+ffmpeg.exe and ffprobe.exe are FFmpeg 9.1, built from source with libx264
+and distributed under the GNU General Public License, version 3 or later.
+These programs come with ABSOLUTELY NO WARRANTY, to the extent permitted
+by applicable law. See licenses/FFmpeg-COPYING.GPLv3.txt and the upstream
+FFmpeg licensing notes. FFmpeg is a trademark of Fabrice Bellard.
+
+The complete corresponding source for these programs, including the
+component archives and the scripts, configuration and instructions to
+build them, is in ffmpeg-corresponding-source.tar.xz alongside this notice.
+Extract that archive and see its README.md. The source/ directory here
+records the build inputs, selected components and verification results.
+SHA256SUMS.txt records the checksums of the two binaries and source archive.
+
+Components and credits
+----------------------
+* FFmpeg developers (https://ffmpeg.org/). GPLv3-or-later for this build.
+* x264 developers and VideoLAN (https://www.videolan.org/developers/x264.html).
+  GPLv2-or-later; linked here as part of the GPLv3-or-later programs.
+* Portions of this software are copyright The FreeType Project
+  (www.freetype.org). All rights reserved. Used under the FreeType License.
+* HarfBuzz (https://harfbuzz.github.io/). See its copyright and permissive
+  license in licenses/HarfBuzz-COPYING.txt and original source.
+* zlib (https://zlib.net/), Copyright Jean-loup Gailly and Mark Adler.
+  See licenses/zlib-LICENSE.txt.
+* NVIDIA codec interface header authors. See the individual notices in
+  licenses/nvcodec-*.txt. NVIDIA drivers and SDK binaries are not included.
+* MinGW-w64 contributors. See licenses/MinGW-w64-runtime.txt and
+  licenses/MinGW-w64-winpthreads.txt; the matching source tree and MSYS2
+  CRT package recipe are in the source archive.
+* GCC runtime code, Free Software Foundation and contributors: GNU GPL v3
+  with the GCC Runtime Library Exception, version 3.1, as applicable.
+  See licenses/GCC-COPYING3.txt and licenses/GCC-COPYING.RUNTIME.txt.
+  No standalone GCC runtime DLL is included.

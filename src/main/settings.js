@@ -81,7 +81,10 @@ async function publicSettings() {
   const s = readFile();
   const { key, reEncrypted } = await decryptKey(s.key);
   if (reEncrypted) {
-    try { writeFile({ ...s, key: reEncrypted }); } catch { /* keep going */ }
+    try {
+      const latest = readFile();
+      if (latest.key === s.key) writeFile({ ...latest, key: reEncrypted });
+    } catch { /* keep going */ }
   }
   return {
     endpoint: usable(s.endpoint) || DEFAULTS.endpoint,
@@ -92,29 +95,49 @@ async function publicSettings() {
 }
 
 async function getKey() {
-  const { key, reEncrypted } = await decryptKey(readFile().key);
+  const stored = readFile().key;
+  const { key, reEncrypted } = await decryptKey(stored);
   if (reEncrypted) {
     try {
       const s = readFile();
-      writeFile({ ...s, key: reEncrypted });
+      if (s.key === stored) writeFile({ ...s, key: reEncrypted });
     } catch { /* keep going */ }
   }
   return key;
 }
 
 async function save(payload) {
-  const current = readFile();
   const p = payload && typeof payload === 'object' ? payload : {};
+  const newKey = typeof p.key === 'string' && p.key.trim() ? await encryptKey(p.key.trim()) : '';
+  const current = readFile();
   const next = {
     endpoint: usable(p.endpoint) || DEFAULTS.endpoint,
     model: usable(p.model) || DEFAULTS.model,
   };
   // An empty key field means "keep the saved key"; only a non-empty value replaces it.
-  if (typeof p.key === 'string' && p.key.trim()) next.key = await encryptKey(p.key.trim());
+  if (newKey) next.key = newKey;
   else if (typeof current.key === 'string' && current.key) next.key = current.key;
+  if (Array.isArray(current.recentProjects)) next.recentProjects = current.recentProjects;
 
   writeFile(next);
   return publicSettings();
 }
 
-module.exports = { init, publicSettings, getKey, save, DEFAULTS };
+function getRecent() {
+  const s = readFile();
+  const list = Array.isArray(s.recentProjects) ? s.recentProjects : [];
+  return list.filter((p) => typeof p === 'string' && p).slice(0, 5);
+}
+
+function addRecent(filePath) {
+  if (typeof filePath !== 'string' || !filePath) return getRecent();
+  const s = readFile();
+  const prev = Array.isArray(s.recentProjects) ? s.recentProjects : [];
+  const normalize = (p) => process.platform === 'win32' ? path.resolve(p).toLowerCase() : path.resolve(p);
+  const current = normalize(filePath);
+  const next = [filePath, ...prev.filter((p) => typeof p === 'string' && p && normalize(p) !== current)].slice(0, 5);
+  try { writeFile({ ...s, recentProjects: next }); } catch { /* ignore */ }
+  return next;
+}
+
+module.exports = { init, publicSettings, getKey, save, getRecent, addRecent, DEFAULTS };

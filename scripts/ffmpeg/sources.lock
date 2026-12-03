@@ -1,0 +1,8 @@
+# sha256 filename URL (immutable versions or commit; LF)
+1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433 ffmpeg-9.1.tar.xz https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+dc49de6b01a266eef4876a4dd34d9842c475d3e28ff2eff63bd2fb760ab56261 freetype-VER-2-14-3.tar.gz https://codeload.github.com/freetype/freetype/tar.gz/refs/tags/VER-2-14-3
+e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb harfbuzz-15.2.0.tar.xz https://github.com/harfbuzz/harfbuzz/releases/download/15.2.0/harfbuzz-15.2.0.tar.xz
+2255bc74d038b95aa4be30f5f66322c2176acbdb90ada1851db6993536fbeaf7 nv-codec-headers-n13.1.15.0.tar.gz https://codeload.github.com/FFmpeg/nv-codec-headers/tar.gz/refs/tags/n13.1.15.0
+d053c9d86988d6bc78237ca5205865c5ddf99c98ef4cd9927eec8f6d388f6dd9 x264-31e19f92f00c7003fa115047ce50978bc98c3a0d.tar.gz https://codeload.github.com/mirror/x264/tar.gz/31e19f92f00c7003fa115047ce50978bc98c3a0d
+b99a0b86c0ba9360ec7e78c4f1e43b1cbdf1e6936c8fa0f6835c0cd694a495a1 zlib-v1.3.2.tar.gz https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.3.2
+ad2db85ff370a8164dc6f767092011a0d06682eef992c1f204a3e4a2f9b8f477 mingw-w64-crt-14.0.0.r770.g7e515116e-1.src.tar.zst https://repo.msys2.org/mingw/sources/mingw-w64-crt-14.0.0.r770.g7e515116e-1.src.tar.zst

@@ -10,10 +10,10 @@ const electronBin = require('electron');
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
 console.log(`launching: ${electronBin}`);
-const child = spawn(electronBin, ['.'], {
-  cwd: root,
-  env: { ...process.env, FRECUT_SMOKE: '1' },
-});
+const env = { ...process.env, FRECUT_SMOKE: '1' };
+delete env.ELECTRON_RUN_AS_NODE;
+delete env.FRECUT_SHOT;
+const child = spawn(electronBin, ['.'], { cwd: root, env });
 
 let out = '';
 child.stdout.on('data', (d) => { out += d; process.stdout.write(d); });

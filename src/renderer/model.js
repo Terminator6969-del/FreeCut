@@ -1,5 +1,6 @@
-// Shared renderer model. Keep FADE_SECONDS in sync with src/main/exportBuilder.js
+// Shared renderer model. Keep FADE_SECONDS & CROSSFADE_SECONDS in sync with src/main/exportBuilder.js
 export const FADE_SECONDS = 0.4;
+export const CROSSFADE_SECONDS = 0.5;
 
 export function uid(prefix = 'c') {
   return `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
