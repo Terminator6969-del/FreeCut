@@ -3,6 +3,7 @@
 // black canvas -> per clip: letterboxed content (scale+pad), optional fades
 // -> text overlays last.
 import { FADE_SECONDS, pathToFileUrl, projectDuration, clamp } from './model.js';
+import { canvasFilter, clipProgress } from './effects.js';
 
 const TRACK_DRAW_ORDER = ['video', 'audio']; // audio tracks never draw video
 
@@ -14,6 +15,7 @@ export class Player {
     this.time = 0;
     this.playing = false;
     this.muted = false;
+    this.volume = 1;
     this.dirty = true;
     this.onTick = null;
     this.els = new Map();
@@ -22,6 +24,7 @@ export class Player {
     const p = getProject();
     canvas.width = p.width;
     canvas.height = p.height;
+    canvas.style.aspectRatio = `${p.width} / ${p.height}`;
 
     this._tick = this._tick.bind(this);
     this._raf = requestAnimationFrame(this._tick);
@@ -41,6 +44,7 @@ export class Player {
     el.preload = 'auto';
     el.playsInline = true;
     el.muted = this.muted;
+    el.volume = this.volume;
     el.addEventListener('seeked', () => { this.dirty = true; });
     el.addEventListener('loadeddata', () => { this.dirty = true; });
     this.els.set(mediaId, el);
@@ -50,6 +54,24 @@ export class Player {
   setMuted(m) {
     this.muted = m;
     for (const el of this.els.values()) el.muted = m;
+    this.dirty = true;
+  }
+
+  setVolume(v) {
+    this.volume = clamp(Number(v) || 0, 0, 1);
+    for (const el of this.els.values()) el.volume = this.volume;
+    this.dirty = true;
+  }
+
+  // Drops cached media elements (used when a different project is loaded).
+  reset() {
+    this.playing = false;
+    for (const el of this.els.values()) {
+      try { el.pause(); } catch { /* ignore */ }
+    }
+    this.els.clear();
+    this.time = 0;
+    this.onTick?.(0);
     this.dirty = true;
   }
 
@@ -129,15 +151,33 @@ export class Player {
     const H = this.canvas.height;
     if (!el || el.readyState < 2 || !el.videoWidth) return;
 
+    const fx = clip.effects || [];
+    const filter = canvasFilter(fx);
+
     // pad: the export pads every clip to the full frame, so replicate the
     // opaque padded frame (black bars included) before drawing content.
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, W, H);
 
-    const scale = Math.min(W / el.videoWidth, H / el.videoHeight);
+    let scale = Math.min(W / el.videoWidth, H / el.videoHeight);
+    if (fx.includes('punch')) scale *= 1 + 0.1 * clipProgress(clip, t);
     const dw = el.videoWidth * scale;
     const dh = el.videoHeight * scale;
-    ctx.drawImage(el, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    const ox = fx.includes('shake') ? Math.sin(t * 20) * 5 : 0;
+    const oy = fx.includes('shake') ? Math.cos(t * 23) * 4 : 0;
+
+    ctx.save();
+    if (filter) ctx.filter = filter;
+    ctx.drawImage(el, (W - dw) / 2 + ox, (H - dh) / 2 + oy, dw, dh);
+    ctx.restore();
+
+    if (fx.includes('vignette')) {
+      const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.25, W / 2, H / 2, Math.max(W, H) * 0.62);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(0,0,0,0.65)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
 
     const f = this._fadeFactor(clip, t);
     if (f < 1) {
@@ -182,6 +222,11 @@ export class Player {
   _draw() {
     const project = this.getProject();
     const ctx = this.ctx;
+    if (this.canvas.width !== project.width || this.canvas.height !== project.height) {
+      this.canvas.width = project.width;
+      this.canvas.height = project.height;
+      this.canvas.style.aspectRatio = `${project.width} / ${project.height}`;
+    }
     const W = this.canvas.width;
     const H = this.canvas.height;
     const t = this.time;

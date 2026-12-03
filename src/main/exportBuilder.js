@@ -18,6 +18,37 @@ const os = require('node:os');
 // Keep in sync with src/renderer/model.js
 const FADE_SECONDS = 0.4;
 
+// Keep in sync with src/renderer/effects.js. Applied after scale+pad so the
+// punch-zoom and handheld crops frame the whole letterboxed frame, matching
+// the preview (which zooms/shifts the padded composition).
+function effectChain(ids, duration, W, H, fps) {
+  const out = [];
+  const d = Math.max(0.1, Number(duration) || 1);
+  const frames = Math.max(2, Math.round((Number(fps) || 30) * d));
+  for (const id of ids || []) {
+    switch (id) {
+      case 'bw': out.push('hue=s=0'); break;
+      case 'retro': out.push('eq=saturation=1.15:contrast=1.06:gamma=1.02', 'colorbalance=rs=0.18:gs=0.05:bs=-0.12'); break;
+      case 'cool': out.push('colorbalance=rs=-0.05:gs=0.03:bs=0.18', 'eq=saturation=1.05:brightness=0.02'); break;
+      case 'warm': out.push('colorbalance=rs=0.20:gs=0.06:bs=-0.12', 'eq=saturation=1.25'); break;
+      case 'blur': out.push('gblur=sigma=3'); break;
+      case 'pop': out.push('eq=saturation=1.4:contrast=1.08'); break;
+      case 'vignette': out.push('vignette=angle=PI/4'); break;
+      case 'punch':
+        // crop cannot animate w/h (t is init-only there); zoompan can.
+        out.push(
+          `zoompan=z='min(1+0.1*on/${frames},1.1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${Number(fps) || 30}`,
+        );
+        break;
+      case 'shake':
+        out.push(`crop=w='iw-16':h='ih-16':x='8+8*sin(20*t)':y='8+8*cos(23*t)'`, `scale=${W}:${H}`);
+        break;
+      default: break;
+    }
+  }
+  return out;
+}
+
 function fmt(n) {
   const r = Math.round(n * 1000) / 1000;
   return String(r);
@@ -121,6 +152,7 @@ function buildExport(project, outPath) {
         'setsar=1',
         'format=yuv420p',
       ];
+      chain.push(...effectChain(c.effects, c.duration, W, H, fps));
       if (c.fadeIn) chain.push(`fade=t=in:st=0:d=${FADE_SECONDS}`);
       if (c.fadeOut) chain.push(`fade=t=out:st=${fmt(Math.max(0, c.duration - FADE_SECONDS))}:d=${FADE_SECONDS}`);
       videoFilters.push(`${chain.join(',')}[${label}]`);
