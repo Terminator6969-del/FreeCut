@@ -1,0 +1,16 @@
+{
+  "name": "freecut",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FreeCut — a free and open source desktop video editor",
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:export": "node test/export.test.mjs",
+    "test:smoke": "node test/smoke.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0"
+  }
+}
